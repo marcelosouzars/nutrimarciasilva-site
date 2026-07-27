@@ -780,8 +780,8 @@
   menuToggle.addEventListener('click', () => navList.classList.toggle('open'));
   navList.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navList.classList.remove('open')));
 
-  // Formulário de contato — envia via Formspree (troque FORM_ID pelo seu, veja instruções abaixo do código)
-  const FORMSPREE_ENDPOINT = "https://formspree.io/f/FORM_ID";
+  // Formulário de contato — envia via Web3Forms (gratuito, sem expiração; veja instruções abaixo do código)
+  const WEB3FORMS_ACCESS_KEY = "eb12250b-ba0b-4014-bdb8-3772ad3c8722";
   const formContato = document.getElementById('form-contato');
   const formMsg = document.getElementById('form-msg');
 
@@ -789,13 +789,17 @@
     e.preventDefault();
     formMsg.className = 'form-msg';
     const dados = new FormData(formContato);
+    dados.append('access_key', WEB3FORMS_ACCESS_KEY);
+    dados.append('subject', 'Nova mensagem pelo site — Márcia Silva Nutricionista');
+    dados.append('from_name', dados.get('nome'));
     try {
-      const resposta = await fetch(FORMSPREE_ENDPOINT, {
+      const resposta = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         body: dados,
         headers: { 'Accept': 'application/json' }
       });
-      if (resposta.ok) {
+      const resultado = await resposta.json();
+      if (resultado.success) {
         formMsg.textContent = 'Mensagem enviada! Retorno em breve.';
         formMsg.classList.add('ok');
         formContato.reset();
