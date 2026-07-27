@@ -1,94 +1,669 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nutricionista Márcia Silva | Em Construção</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Márcia Silva | Nutricionista Clínica & Esportiva — Em Breve</title>
+<meta name="description" content="Novo portal de Márcia Silva, Nutricionista Clínica e Esportiva, chegando em breve. Consultas, conteúdos e consultoria corporativa em nutrição.">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --verde:#7FA044;
+    --verde-escuro:#5C7A2E;
+    --verde-claro:#EEF1E1;
+    --vinho:#A81B34;
+    --vinho-escuro:#7E1327;
+    --bg:#FAF8F3;
+    --bg-alt:#F1EEE3;
+    --texto:#2B2A24;
+    --texto-muted:#6E6C5F;
+    --borda:#E2DECC;
+    --branco:#FFFFFF;
+    --radius:14px;
+  }
 
-        body {
-            background-color: #f7f9f8;
-            color: #2c3e50;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            padding: 20px;
-        }
+  *{margin:0;padding:0;box-sizing:border-box;}
 
-        .card {
-            background-color: #ffffff;
-            max-width: 500px;
-            width: 100%;
-            padding: 40px 30px;
-            border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-            text-align: center;
-            border-top: 5px solid #2e7d32;
-        }
+  html{scroll-behavior:smooth;}
 
-        .badge {
-            display: inline-block;
-            background-color: #e8f5e9;
-            color: #2e7d32;
-            padding: 6px 16px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 20px;
-        }
+  body{
+    background:var(--bg);
+    color:var(--texto);
+    font-family:'Work Sans', sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
 
-        h1 {
-            font-size: 1.8rem;
-            color: #1b5e20;
-            margin-bottom: 8px;
-        }
+  h1,h2,h3,.serif{font-family:'Fraunces', serif;}
 
-        .subtitle {
-            font-size: 1rem;
-            color: #666;
-            margin-bottom: 24px;
-        }
+  img{max-width:100%;display:block;}
 
-        p {
-            font-size: 1rem;
-            line-height: 1.6;
-            color: #4a5568;
-            margin-bottom: 30px;
-        }
+  a{color:inherit;text-decoration:none;}
 
-        .footer {
-            font-size: 0.85rem;
-            color: #a0aec0;
-            border-top: 1px solid #edf2f7;
-            padding-top: 16px;
-        }
-    </style>
+  .container{
+    width:100%;
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:12.5px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    font-weight:600;
+    color:var(--vinho-escuro);
+    background:#F7E7E9;
+    border:1px solid #EFC9CF;
+    padding:7px 14px;
+    border-radius:100px;
+  }
+
+  .eyebrow::before{
+    content:"";
+    width:6px;height:6px;border-radius:50%;
+    background:var(--vinho);
+    flex-shrink:0;
+  }
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(250,248,243,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--borda);
+  }
+
+  .nav-wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 24px;
+  }
+
+  .logo-area{display:flex;align-items:center;gap:10px;}
+
+  .logo-img{height:48px;width:auto;}
+
+  #logo-fallback{
+    display:none;
+    align-items:center;gap:10px;
+  }
+
+  .logo-fallback-mark{
+    width:38px;height:38px;border-radius:50%;
+    background:var(--verde);
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-family:'Fraunces',serif;font-weight:600;font-size:16px;
+    flex-shrink:0;
+  }
+
+  .logo-fallback-text{font-family:'Fraunces',serif;font-weight:600;font-size:16px;line-height:1.15;}
+  .logo-fallback-text span{display:block;font-family:'Work Sans',sans-serif;font-weight:400;font-size:11px;letter-spacing:.05em;color:var(--texto-muted);text-transform:uppercase;}
+
+  nav ul{
+    display:flex;gap:32px;list-style:none;
+  }
+
+  nav a{
+    font-size:14px;font-weight:500;letter-spacing:.02em;
+    color:var(--texto);
+    position:relative;
+    padding:4px 0;
+  }
+
+  nav a::after{
+    content:"";position:absolute;left:0;bottom:-2px;
+    width:0;height:2px;background:var(--verde);
+    transition:width .25s ease;
+  }
+
+  nav a:hover::after{width:100%;}
+
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    font-weight:600;font-size:14px;
+    padding:12px 22px;
+    border-radius:100px;
+    border:1.5px solid transparent;
+    cursor:pointer;
+    transition:transform .2s ease, background .2s ease, border-color .2s ease, color .2s ease;
+  }
+
+  .btn:active{transform:scale(.97);}
+
+  .btn-vinho{background:var(--vinho);color:#fff;}
+  .btn-vinho:hover{background:var(--vinho-escuro);}
+
+  .btn-outline{
+    background:transparent;border-color:var(--verde);color:var(--verde-escuro);
+  }
+  .btn-outline:hover{background:var(--verde);color:#fff;}
+
+  .nav-cta{display:none;}
+
+  .menu-toggle{
+    display:none;
+    background:none;border:none;cursor:pointer;
+    width:40px;height:40px;
+    align-items:center;justify-content:center;
+  }
+
+  .menu-toggle span, .menu-toggle span::before, .menu-toggle span::after{
+    content:"";display:block;width:22px;height:2px;background:var(--texto);
+    position:relative;transition:.25s ease;
+  }
+  .menu-toggle span::before{position:absolute;top:-7px;}
+  .menu-toggle span::after{position:absolute;top:7px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:72px 0 40px;
+    position:relative;
+  }
+
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.05fr .95fr;
+    gap:56px;
+    align-items:center;
+  }
+
+  .hero-title{
+    font-size:clamp(2.1rem, 4vw, 3.1rem);
+    font-weight:500;
+    line-height:1.12;
+    margin:20px 0 22px;
+    letter-spacing:-.01em;
+  }
+
+  .hero-title em{
+    font-style:italic;color:var(--verde-escuro);
+  }
+
+  .hero-sub{
+    font-size:16.5px;
+    color:var(--texto-muted);
+    max-width:480px;
+    margin-bottom:30px;
+  }
+
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;}
+
+  .hero-visual{position:relative;}
+
+  .hero-photo-frame{
+    position:relative;
+    border-radius:var(--radius);
+    overflow:hidden;
+    aspect-ratio:4/5;
+    background:linear-gradient(155deg,var(--verde-claro) 0%, #E4ECD3 55%, #DCE6C8 100%);
+    background-image:url('images/hero-foto.jpg');
+    background-size:cover;
+    background-position:center;
+    border:1px solid var(--borda);
+  }
+
+  .hero-photo-frame::before{
+    content:"Foto principal — Márcia Silva";
+    position:absolute;inset:0;
+    display:flex;align-items:flex-end;justify-content:center;
+    padding-bottom:20px;
+    font-size:12px;color:var(--verde-escuro);
+    opacity:.55;
+    text-align:center;
+  }
+
+  .stamp{
+    position:absolute;
+    top:18px;right:-14px;
+    width:118px;height:118px;
+    border:2px dashed var(--vinho);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(250,248,243,.9);
+    transform:rotate(-9deg);
+    text-align:center;
+  }
+
+  .stamp span{
+    font-family:'Fraunces',serif;font-weight:600;
+    font-size:13px;line-height:1.25;
+    color:var(--vinho-escuro);
+    text-transform:uppercase;
+    letter-spacing:.03em;
+  }
+
+  /* route line divider (signature element) */
+  .route-divider{
+    width:100%;
+    display:block;
+    margin:8px 0 4px;
+  }
+
+  /* ---------- QUEM SOU (mini bio) ---------- */
+  .bio{
+    padding:64px 0;
+    border-top:1px solid var(--borda);
+    border-bottom:1px solid var(--borda);
+    background:var(--bg-alt);
+  }
+
+  .bio-grid{
+    display:grid;
+    grid-template-columns:160px 1fr;
+    gap:32px;
+    align-items:center;
+  }
+
+  .bio-photo{
+    width:160px;height:160px;border-radius:50%;
+    background:var(--verde-claro);
+    background-image:url('images/bio-foto.jpg');
+    background-size:cover;background-position:center;
+    border:1px solid var(--borda);
+    flex-shrink:0;
+  }
+
+  .bio h2{font-size:1.5rem;margin-bottom:10px;}
+  .bio p{color:var(--texto-muted);max-width:640px;}
+  .bio .crn{margin-top:10px;font-size:13px;color:var(--verde-escuro);font-weight:600;letter-spacing:.02em;}
+
+  /* ---------- MOSAICO ---------- */
+  .mosaico{padding:88px 0 20px;}
+
+  .section-head{max-width:600px;margin-bottom:44px;}
+  .section-head .eyebrow{margin-bottom:16px;}
+  .section-head h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:500;}
+  .section-head p{color:var(--texto-muted);margin-top:12px;}
+
+  .mosaic-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    grid-template-rows:220px 220px;
+    gap:16px;
+  }
+
+  .mosaic-item{
+    position:relative;
+    border-radius:var(--radius);
+    overflow:hidden;
+    background-size:cover;background-position:center;
+    border:1px solid var(--borda);
+    transition:transform .35s ease;
+  }
+
+  .mosaic-item:hover{transform:translateY(-4px);}
+
+  .mosaic-item:nth-child(1){grid-column:1/3;grid-row:1/3;background:linear-gradient(165deg,#EAD9DC,#DCC1C7);background-image:url('images/mosaico-esportiva.jpg');}
+  .mosaic-item:nth-child(2){grid-column:3/5;grid-row:1/2;background:linear-gradient(165deg,var(--verde-claro),#DDE7C6);background-image:url('images/mosaico-alimentos.jpg');}
+  .mosaic-item:nth-child(3){grid-column:3/4;grid-row:2/3;background:linear-gradient(165deg,#F1EEE3,#E3DFCF);background-image:url('images/mosaico-clinico.jpg');}
+  .mosaic-item:nth-child(4){grid-column:4/5;grid-row:2/3;background:linear-gradient(165deg,#E7EAD8,#D5DCC0);background-image:url('images/mosaico-corporativo.jpg');}
+
+  .mosaic-caption{
+    position:absolute;left:0;right:0;bottom:0;
+    padding:16px;
+    background:linear-gradient(to top, rgba(20,20,15,.72), transparent);
+    color:#fff;font-size:13.5px;font-weight:500;
+  }
+
+  /* ---------- CARDS: O que vem por aí ---------- */
+  .servicos{padding:88px 0;}
+
+  .cards-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+  }
+
+  .card{
+    background:var(--branco);
+    border:1px solid var(--borda);
+    border-radius:var(--radius);
+    padding:28px 24px;
+    transition:border-color .25s ease, transform .25s ease;
+  }
+
+  .card:hover{border-color:var(--verde);transform:translateY(-3px);}
+
+  .card-icon{
+    width:44px;height:44px;border-radius:12px;
+    background:var(--verde-claro);
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:18px;
+    color:var(--verde-escuro);
+  }
+
+  .card-icon svg{width:22px;height:22px;stroke:currentColor;}
+
+  .card h3{font-size:1.05rem;font-weight:600;font-family:'Work Sans',sans-serif;margin-bottom:8px;}
+  .card p{font-size:14px;color:var(--texto-muted);}
+
+  .card.wide{grid-column:span 1;}
+  .cards-grid .card:nth-child(5){grid-column:2/3;}
+
+  /* ---------- CONTATO / WHATSAPP CTA banda ---------- */
+  .cta-banda{
+    background:var(--verde);
+    color:#fff;
+    padding:56px 0;
+    text-align:center;
+  }
+  .cta-banda h2{color:#fff;font-size:clamp(1.5rem,3vw,2rem);margin-bottom:14px;}
+  .cta-banda p{color:#EAF1DC;margin-bottom:26px;}
+  .cta-banda .btn-vinho:hover{background:var(--vinho-escuro);}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:#232219;
+    color:#D8D6C6;
+    padding:56px 0 28px;
+  }
+
+  .footer-grid{
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1fr;
+    gap:40px;
+    padding-bottom:36px;
+    border-bottom:1px solid #3A3929;
+  }
+
+  .footer-brand p{font-size:13.5px;color:#A8A692;margin-top:10px;max-width:280px;}
+  footer h4{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#EDEBDD;margin-bottom:16px;font-weight:600;}
+  footer ul{list-style:none;}
+  footer li{margin-bottom:10px;}
+  footer a{font-size:14px;color:#C9C7B5;transition:color .2s ease;}
+  footer a:hover{color:var(--verde);}
+
+  .socials{display:flex;gap:12px;}
+  .socials a{
+    width:38px;height:38px;border-radius:50%;
+    border:1px solid #454432;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .socials a:hover{border-color:var(--verde);}
+  .socials svg{width:16px;height:16px;stroke:currentColor;}
+
+  .footer-bottom{
+    padding-top:24px;
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:12.5px;color:#8B8977;
+    flex-wrap:wrap;gap:10px;
+  }
+
+  /* ---------- WHATSAPP FLUTUANTE ---------- */
+  .whats-float{
+    position:fixed;bottom:24px;right:24px;z-index:200;
+    width:58px;height:58px;border-radius:50%;
+    background:var(--verde);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 6px 18px rgba(0,0,0,.18);
+    animation:pulse 2.6s ease-in-out infinite;
+  }
+  .whats-float svg{width:26px;height:26px;fill:#fff;}
+
+  @keyframes pulse{
+    0%,100%{box-shadow:0 6px 18px rgba(0,0,0,.18);}
+    50%{box-shadow:0 6px 22px rgba(127,160,68,.45);}
+  }
+
+  /* ---------- REVEAL ON SCROLL ---------- */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important;}
+    .reveal{opacity:1;transform:none;}
+  }
+
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--vinho);outline-offset:3px;
+  }
+
+  /* ---------- RESPONSIVO ---------- */
+  @media (max-width:960px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-visual{order:-1;max-width:340px;margin:0 auto;}
+    .bio-grid{grid-template-columns:1fr;text-align:center;}
+    .bio-photo{margin:0 auto;}
+    .mosaic-grid{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(4,180px);}
+    .mosaic-item:nth-child(1){grid-column:1/3;grid-row:1/2;}
+    .mosaic-item:nth-child(2){grid-column:1/2;grid-row:2/3;}
+    .mosaic-item:nth-child(3){grid-column:2/3;grid-row:2/3;}
+    .mosaic-item:nth-child(4){grid-column:1/3;grid-row:3/4;}
+    .cards-grid{grid-template-columns:repeat(2,1fr);}
+    .cards-grid .card:nth-child(5){grid-column:auto;}
+    .footer-grid{grid-template-columns:1fr;gap:28px;}
+  }
+
+  @media (max-width:680px){
+    nav ul{
+      position:fixed;top:81px;left:0;right:0;
+      flex-direction:column;gap:0;
+      background:var(--bg);
+      border-bottom:1px solid var(--borda);
+      max-height:0;overflow:hidden;
+      transition:max-height .3s ease;
+    }
+    nav ul.open{max-height:320px;}
+    nav li{width:100%;}
+    nav a{display:block;padding:16px 24px;border-bottom:1px solid var(--borda);}
+    .menu-toggle{display:flex;}
+    .nav-cta{display:none !important;}
+    .cards-grid{grid-template-columns:1fr;}
+    .mosaic-grid{grid-template-columns:1fr;grid-template-rows:repeat(4,220px);}
+    .mosaic-item:nth-child(n){grid-column:1/2;}
+    .mosaic-item:nth-child(1){grid-row:1/2;}
+    .mosaic-item:nth-child(2){grid-row:2/3;}
+    .mosaic-item:nth-child(3){grid-row:3/4;}
+    .mosaic-item:nth-child(4){grid-row:4/5;}
+  }
+</style>
 </head>
 <body>
 
-    <div class="card">
-        <span class="badge">Em Breve</span>
-        <h1>Nutricionista Márcia Silva</h1>
-        <div class="subtitle">Nutrição Esportiva & Qualidade de Vida</div>
-        
-        <p>
-            Nosso novo portal está sendo preparado com carinho para você. 
-            Em breve, conteúdos exclusivos, agendamento de consultas e orientações nutricionais.
-        </p>
-
-        <div class="footer">
-            &copy; 2026 Nutri Márcia Silva. Todos os direitos reservados.
-        </div>
+<header>
+  <div class="nav-wrap container">
+    <div class="logo-area">
+      <img src="images/logo.png" alt="Márcia Silva - Nutricionista Clínica e Esportiva" class="logo-img" onerror="this.style.display='none';document.getElementById('logo-fallback').style.display='flex';">
+      <div id="logo-fallback">
+        <div class="logo-fallback-mark">MS</div>
+        <div class="logo-fallback-text">Márcia Silva<span>Nutricionista</span></div>
+      </div>
     </div>
+
+    <nav>
+      <ul id="nav-list">
+        <li><a href="#quem-sou">Quem sou</a></li>
+        <li><a href="#atendimentos">Atendimentos</a></li>
+        <li><a href="#dicas">Dicas e receitas</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+
+    <a href="#contato" class="btn btn-vinho nav-cta">Agendar consulta</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu"><span></span></button>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero" id="inicio">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Site em construção</span>
+        <h1 class="hero-title">Nutrição <em>clínica</em>, esportiva e consultoria corporativa</h1>
+        <p class="hero-sub">Estamos preparando um novo portal completo para você agendar consultas, acessar conteúdos exclusivos, dicas de nutrição esportiva e soluções em vigilância sanitária para sua empresa. Em breve por aqui.</p>
+        <div class="hero-actions">
+          <a href="#" id="whatsapp-cta-1" class="btn btn-vinho">Falar no WhatsApp</a>
+          <a href="#atendimentos" class="btn btn-outline">Ver o que vem por aí</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-photo-frame"></div>
+        <div class="stamp"><span>Novidades<br>em breve</span></div>
+      </div>
+    </div>
+
+    <svg class="route-divider" viewBox="0 0 1180 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M0 20 Q 150 0, 300 20 T 600 20 T 900 20 T 1180 20" fill="none" stroke="#A81B34" stroke-width="2" stroke-dasharray="1 10" stroke-linecap="round" opacity="0.55"/>
+    </svg>
+  </section>
+
+  <section class="bio reveal" id="quem-sou">
+    <div class="container bio-grid">
+      <div class="bio-photo"></div>
+      <div>
+        <span class="eyebrow" style="margin-bottom:14px;">Quem sou</span>
+        <h2>Márcia Silva</h2>
+        <p>Nutricionista com atuação em nutrição clínica, esportiva e consultoria para empresas do setor de alimentos. Corredora e atleta, une ciência e experiência prática de quem também vive a rotina do esporte de alto rendimento.</p>
+        <p class="crn">CRN — em atualização</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mosaico reveal" id="galeria">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Um pouco do dia a dia</span>
+        <h2>Nutrição que acompanha cada fase da sua rotina</h2>
+      </div>
+
+      <div class="mosaic-grid">
+        <div class="mosaic-item">
+          <div class="mosaic-caption">Nutrição esportiva e maratonas</div>
+        </div>
+        <div class="mosaic-item">
+          <div class="mosaic-caption">Alimentos que nutrem de verdade</div>
+        </div>
+        <div class="mosaic-item">
+          <div class="mosaic-caption">Atendimento clínico para todas as idades</div>
+        </div>
+        <div class="mosaic-item">
+          <div class="mosaic-caption">Consultoria corporativa e vigilância sanitária</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="servicos reveal" id="atendimentos">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">O que vem por aí</span>
+        <h2>Tudo o que o novo portal vai oferecer</h2>
+        <p>Enquanto o site completo não fica pronto, veja o que está sendo preparado para você.</p>
+      </div>
+
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 4v10a5 5 0 0010 0V4M4 4h4M10 4h4M17 8a2 2 0 100-4 2 2 0 000 4zM17 8v4a4 4 0 01-4 4"/></svg></div>
+          <h3>Atendimento clínico individualizado</h3>
+          <p>Foco em saúde, qualidade de vida e prevenção para todas as idades.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M13 4l-9 12h6l-1 4 9-12h-6l1-4z"/></svg></div>
+          <h3>Nutrição esportiva para atletas</h3>
+          <p>Estratégias nutricionais validadas por quem também corre maratonas.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div>
+          <h3>Agendamento direto e fácil</h3>
+          <p>Marque e gerencie suas consultas diretamente pela plataforma.</p>
+        </div>
+
+        <div class="card" id="dicas">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 016.5 17H20M4 19.5A2.5 2.5 0 006.5 22H20V4a2 2 0 00-2-2H6.5A2.5 2.5 0 004 4.5v15z"/></svg></div>
+          <h3>Conteúdos exclusivos</h3>
+          <p>Materiais educativos, eBooks práticos, dicas e receitas saudáveis.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M9 12l2 2 4-4M12 3l8 4v5c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V7l8-4z"/></svg></div>
+          <h3>Consultoria técnica e vigilância sanitária</h3>
+          <p>Manual de boas práticas (RDC), alvarás e adequação pós-fiscalização para empresas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-banda reveal">
+    <div class="container">
+      <h2>Não quer esperar o site ficar pronto?</h2>
+      <p>Fale agora comigo pelo WhatsApp e já garanta seu horário.</p>
+      <a href="#" id="whatsapp-cta-2" class="btn btn-vinho">Falar no WhatsApp</a>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contato">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="images/logo-branco.png" alt="Márcia Silva" style="height:40px;" onerror="this.style.display='none'">
+        <p>Nutrição clínica, esportiva e consultoria corporativa. Novo portal chegando em breve.</p>
+      </div>
+
+      <div>
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="#quem-sou">Quem sou</a></li>
+          <li><a href="#atendimentos">Atendimentos</a></li>
+          <li><a href="#dicas">Dicas e receitas</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Redes sociais</h4>
+        <div class="socials">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+          <a href="#" id="whatsapp-cta-3" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 20l1.4-4.2A8 8 0 1112 20a8 8 0 01-4.2-1.2L4 20z"/></svg></a>
+          <a href="mailto:contato@marciasilvanutri.com.br" aria-label="E-mail"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Márcia Silva — Nutricionista Clínica & Esportiva</span>
+      <span>Site em construção</span>
+    </div>
+  </div>
+</footer>
+
+<a href="#" id="whatsapp-float" class="whats-float" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5.1-1.3A10 10 0 1012 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.4.7-.4h.5c.2 0 .4 0 .6.5.2.5.7 1.8.8 1.9.1.2.1.4 0 .6-.1.2-.2.3-.3.5-.2.2-.3.3-.5.5-.2.2-.4.4-.2.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.7-.1.3.1 1.7.8 2 1 .3.1.5.2.6.3.1.2.1.9-.1 1.5z"/></svg>
+</a>
+
+<script>
+  // Número de WhatsApp — TROCAR pelo número real (formato: 55 + DDD + número)
+  const WHATSAPP_NUMERO = "5551993352266";
+  const WHATSAPP_MSG = encodeURIComponent("Olá, Márcia! Vi o site em construção e gostaria de agendar uma consulta.");
+  const linkWhats = `https://wa.me/${WHATSAPP_NUMERO}?text=${WHATSAPP_MSG}`;
+
+  document.querySelectorAll('#whatsapp-cta-1, #whatsapp-cta-2, #whatsapp-cta-3, #whatsapp-float')
+    .forEach(el => el.setAttribute('href', linkWhats));
+
+  const menuToggle = document.getElementById('menu-toggle');
+  const navList = document.getElementById('nav-list');
+  menuToggle.addEventListener('click', () => navList.classList.toggle('open'));
+  navList.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navList.classList.remove('open')));
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('in');
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
 
 </body>
 </html>
