@@ -357,6 +357,81 @@
   .cta-banda p{color:#EAF1DC;margin-bottom:26px;}
   .cta-banda .btn-vinho:hover{background:var(--vinho-escuro);}
 
+  /* ---------- CONTATO (FORMULARIO + MAPA) ---------- */
+  .contato-sec{padding:88px 0;background:var(--bg-alt);border-top:1px solid var(--borda);}
+
+  .contato-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    align-items:stretch;
+  }
+
+  .form-card{
+    background:var(--branco);
+    border:1px solid var(--borda);
+    border-radius:var(--radius);
+    padding:32px;
+  }
+
+  .form-row{margin-bottom:18px;}
+
+  .form-row label{
+    display:block;font-size:13px;font-weight:600;
+    margin-bottom:7px;color:var(--texto);
+  }
+
+  .form-row input, .form-row textarea{
+    width:100%;
+    font-family:'Work Sans',sans-serif;
+    font-size:14.5px;
+    padding:12px 14px;
+    border:1px solid var(--borda);
+    border-radius:10px;
+    background:var(--bg);
+    color:var(--texto);
+    transition:border-color .2s ease, box-shadow .2s ease;
+  }
+
+  .form-row textarea{resize:vertical;min-height:110px;}
+
+  .form-row input:focus, .form-row textarea:focus{
+    outline:none;border-color:var(--verde);
+    box-shadow:0 0 0 3px rgba(127,160,68,.15);
+  }
+
+  .form-submit{
+    width:100%;justify-content:center;
+    border:none;font-family:'Work Sans',sans-serif;
+  }
+
+  .form-msg{
+    margin-top:14px;font-size:13.5px;font-weight:500;
+    display:none;
+  }
+  .form-msg.ok{display:block;color:var(--verde-escuro);}
+  .form-msg.erro{display:block;color:var(--vinho);}
+
+  .map-card{
+    border-radius:var(--radius);
+    overflow:hidden;
+    border:1px solid var(--borda);
+    min-height:340px;
+    display:flex;flex-direction:column;
+  }
+
+  .map-card iframe{flex:1;width:100%;border:0;}
+
+  .map-endereco{
+    background:var(--branco);
+    padding:18px 22px;
+    display:flex;align-items:flex-start;gap:12px;
+  }
+
+  .map-endereco svg{width:20px;height:20px;stroke:var(--vinho);flex-shrink:0;margin-top:2px;}
+  .map-endereco p{font-size:14px;color:var(--texto);}
+  .map-endereco span{display:block;font-size:12.5px;color:var(--texto-muted);margin-top:2px;}
+
   /* ---------- FOOTER ---------- */
   footer{
     background:#232219;
@@ -437,6 +512,8 @@
     .mosaic-item:nth-child(4){grid-column:1/3;grid-row:3/4;}
     .cards-grid{grid-template-columns:repeat(2,1fr);}
     .cards-grid .card:nth-child(5){grid-column:auto;}
+    .contato-grid{grid-template-columns:1fr;}
+    .map-card{min-height:300px;}
     .footer-grid{grid-template-columns:1fr;gap:28px;}
   }
 
@@ -522,7 +599,7 @@
         <span class="eyebrow" style="margin-bottom:14px;">Quem sou</span>
         <h2>Márcia Silva</h2>
         <p>Nutricionista com atuação em nutrição clínica, esportiva e consultoria para empresas do setor de alimentos. Corredora e atleta, une ciência e experiência prática de quem também vive a rotina do esporte de alto rendimento.</p>
-        <p class="crn">CRN 20175</p>
+        <p class="crn">CRN — em atualização</p>
       </div>
     </div>
   </section>
@@ -601,9 +678,56 @@
     </div>
   </section>
 
+  <section class="contato-sec reveal" id="contato">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Fale comigo</span>
+        <h2>Envie sua mensagem</h2>
+        <p>Preencha o formulário ou venha até o consultório — respondo o mais rápido possível.</p>
+      </div>
+
+      <div class="contato-grid">
+        <div class="form-card">
+          <form id="form-contato">
+            <div class="form-row">
+              <label for="nome">Nome</label>
+              <input type="text" id="nome" name="nome" placeholder="Seu nome completo" required>
+            </div>
+            <div class="form-row">
+              <label for="telefone">Telefone</label>
+              <input type="tel" id="telefone" name="telefone" placeholder="(51) 90000-0000" required>
+            </div>
+            <div class="form-row">
+              <label for="email">E-mail</label>
+              <input type="email" id="email" name="email" placeholder="seu@email.com" required>
+            </div>
+            <div class="form-row">
+              <label for="mensagem">O que você precisa</label>
+              <textarea id="mensagem" name="mensagem" placeholder="Conte brevemente o que você está buscando" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-vinho form-submit">Enviar mensagem</button>
+            <p class="form-msg" id="form-msg"></p>
+          </form>
+        </div>
+
+        <div class="map-card">
+          <iframe
+            src="https://maps.google.com/maps?q=Av.+Inconfid%C3%AAncia+650+sala+606+Canoas+RS&z=16&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Localização do consultório"></iframe>
+          <div class="map-endereco">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 21s7-6.2 7-11.5A7 7 0 105 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.3"/></svg>
+            <p>Av. Inconfidência, 650 — Sala 606<span>Canoas / RS</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </main>
 
-<footer id="contato">
+<footer>
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
@@ -644,7 +768,7 @@
 
 <script>
   // Número de WhatsApp — TROCAR pelo número real (formato: 55 + DDD + número)
-  const WHATSAPP_NUMERO = "5551993352266";
+  const WHATSAPP_NUMERO = "5551999999999";
   const WHATSAPP_MSG = encodeURIComponent("Olá, Márcia! Vi o site em construção e gostaria de agendar uma consulta.");
   const linkWhats = `https://wa.me/${WHATSAPP_NUMERO}?text=${WHATSAPP_MSG}`;
 
@@ -655,6 +779,35 @@
   const navList = document.getElementById('nav-list');
   menuToggle.addEventListener('click', () => navList.classList.toggle('open'));
   navList.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navList.classList.remove('open')));
+
+  // Formulário de contato — envia via Formspree (troque FORM_ID pelo seu, veja instruções abaixo do código)
+  const FORMSPREE_ENDPOINT = "https://formspree.io/f/FORM_ID";
+  const formContato = document.getElementById('form-contato');
+  const formMsg = document.getElementById('form-msg');
+
+  formContato.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    formMsg.className = 'form-msg';
+    const dados = new FormData(formContato);
+    try {
+      const resposta = await fetch(FORMSPREE_ENDPOINT, {
+        method: 'POST',
+        body: dados,
+        headers: { 'Accept': 'application/json' }
+      });
+      if (resposta.ok) {
+        formMsg.textContent = 'Mensagem enviada! Retorno em breve.';
+        formMsg.classList.add('ok');
+        formContato.reset();
+      } else {
+        formMsg.textContent = 'Não foi possível enviar agora. Tente novamente ou chame no WhatsApp.';
+        formMsg.classList.add('erro');
+      }
+    } catch (err) {
+      formMsg.textContent = 'Não foi possível enviar agora. Tente novamente ou chame no WhatsApp.';
+      formMsg.classList.add('erro');
+    }
+  });
 
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
