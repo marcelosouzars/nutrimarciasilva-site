@@ -473,13 +473,18 @@
   /* ---------- WHATSAPP FLUTUANTE ---------- */
   .whats-float{
     position:fixed;bottom:24px;right:24px;z-index:200;
-    width:58px;height:58px;border-radius:50%;
+    height:58px;padding:0 22px 0 18px;
+    border-radius:100px;
     background:var(--verde);
-    display:flex;align-items:center;justify-content:center;
+    display:flex;align-items:center;gap:10px;
     box-shadow:0 6px 18px rgba(0,0,0,.18);
     animation:pulse 2.6s ease-in-out infinite;
   }
-  .whats-float svg{width:26px;height:26px;fill:#fff;}
+  .whats-float svg{width:24px;height:24px;fill:#fff;flex-shrink:0;}
+  .whats-float span{
+    color:#fff;font-size:14.5px;font-weight:600;
+    white-space:nowrap;
+  }
 
   @keyframes pulse{
     0%,100%{box-shadow:0 6px 18px rgba(0,0,0,.18);}
@@ -764,6 +769,7 @@
 
 <a href="#" id="whatsapp-float" class="whats-float" aria-label="Falar no WhatsApp">
   <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5.1-1.3A10 10 0 1012 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.4.7-.4h.5c.2 0 .4 0 .6.5.2.5.7 1.8.8 1.9.1.2.1.4 0 .6-.1.2-.2.3-.3.5-.2.2-.3.3-.5.5-.2.2-.4.4-.2.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.7-.1.3.1 1.7.8 2 1 .3.1.5.2.6.3.1.2.1.9-.1 1.5z"/></svg>
+  <span>Fale comigo</span>
 </a>
 
 <script>
